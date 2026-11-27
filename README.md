@@ -26,6 +26,7 @@ Culinote is written for Persian-speaking cooks who want to understand *why* cook
 | [`docs/07-quality-seo-a11y.md`](./docs/07-quality-seo-a11y.md) | Metadata, structured data, accessibility, testing |
 | [`docs/08-roadmap.md`](./docs/08-roadmap.md) | Phased implementation plan with acceptance criteria |
 | [`docs/09-engineering-standards.md`](./docs/09-engineering-standards.md) | Coding conventions, git workflow, dependency policy |
+| [`docs/10-implementation-plan.md`](./docs/10-implementation-plan.md) | Three-milestone plan with agent-sized subtasks and verify steps |
 
 ## Stack (planned)
 

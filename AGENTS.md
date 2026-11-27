@@ -19,6 +19,7 @@ The output is HTML/CSS/JS with **no server at runtime**. Next.js App Router with
 7. `docs/07-quality-seo-a11y.md` — metadata, structured data, accessibility
 8. `docs/08-roadmap.md` — the phase you are currently in
 9. `docs/09-engineering-standards.md` — how to write and commit
+10. `docs/10-implementation-plan.md` — the three milestones and their agent-sized subtasks
 
 ## Hard constraints (do not violate)
 
