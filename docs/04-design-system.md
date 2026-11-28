@@ -55,9 +55,10 @@ Every text/background pair must clear 4.5:1; large display type may use 3:1. Ver
 
 **Families**
 
-- Body / UI: **Vazirmatn** (OFL), variable, self-hosted, subsets: Arabic + Latin.
-- Display headings: evaluate **Gandom** (OFL) and **Noto Naskh Arabic** (OFL) in Phase 0. Choose one, document it here. Do not use a font whose license is unclear.
-- Code / Latin inline: same Vazirmatn Latin subset, or the system monospace stack.
+- Body / UI: **Vazirmatn** (OFL), variable, self-hosted. One variable file, `Vazirmatn-Variable.woff2`.
+- Display headings: **Noto Naskh Arabic** (OFL), self-hosted, weights 600 and 700. Chosen in Phase 0 over **Gandom** (OFL) because Gandom's project is discontinued and archived (2022), which makes it a maintenance risk; Noto Naskh Arabic is actively maintained, shapes Persian correctly, and covers the two display weights the scale uses.
+- Code / Latin inline: the same Vazirmatn file serves Latin text; code uses the system monospace stack (`--font-mono`).
+- Font files and their OFL licences live in `src/styles/fonts/`. They are loaded with `next/font/local` (`src/lib/fonts.ts`), exposed as `--font-vazirmatn` and `--font-noto-naskh-arabic`.
 
 **Scale** (fluid, `clamp`)
 

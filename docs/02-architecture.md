@@ -127,6 +127,8 @@ Content is cached in-memory per build. Any file inside `content/` may be used as
 | D-09 | Static OG images only | `next/og`/satori cannot shape Arabic script, so generated Persian OG text renders disconnected | Accepted |
 | D-10 | Logical CSS properties for all direction-sensitive styles | Makes RTL the default rather than a patch layer | Accepted |
 | D-11 | No Tailwind `left/right` utilities anywhere | Enforced by review; prevents mirrored-layout bugs | Accepted |
+| D-12 | Noto Naskh Arabic as the display family | Gandom is discontinued/archived (2022); Noto Naskh is OFL and maintained, and covers the two display weights | Accepted |
+| D-13 | One inline pre-paint theme script in the root layout | Required for no-flash dark mode; a blocking external script would add a render-blocking request | Accepted |
 
 ## 9. Known limitations
 

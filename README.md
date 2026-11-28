@@ -2,7 +2,7 @@
 
 A Persian-language, fully static reference site for cooking fundamentals — techniques, ingredient knowledge, cooking methods, professional tips, and culinary science — with recipes, a glossary, and learning paths.
 
-> **Status:** specification stage. No application code exists yet. Start with [`AGENTS.md`](./AGENTS.md) and [`docs/08-roadmap.md`](./docs/08-roadmap.md).
+> **Status:** M1 Workstream A (foundation) is in place. The shell and a temporary Persian home page export from `out/`; routes and content arrive in Workstreams B–F, and M1-19 replaces the temporary home page. Start with [`AGENTS.md`](./AGENTS.md) and [`docs/08-roadmap.md`](./docs/08-roadmap.md).
 
 ## What it is
 
@@ -32,15 +32,20 @@ Culinote is written for Persian-speaking cooks who want to understand *why* cook
 
 Next.js App Router · TypeScript · Tailwind CSS v4 · MDX (`next-mdx-remote/rsc`) · Zod · MiniSearch · Vazirmatn · Sveltia CMS.
 
-## Quick start (after Phase 0)
+## Quick start
 
 ```bash
 npm install
+npx playwright install chromium   # once, for e2e
 npm run dev          # http://localhost:3000
 npm run build        # static export → out/
 npm run preview      # serve the real static build
-npm run cms          # Sveltia local backend at :8081
+npm run cms          # Sveltia local backend at :8081 (Workstream G)
 ```
+
+`npm run test:e2e` builds and serves the export before running Playwright. If the
+Playwright browser CDN is unavailable, set `PLAYWRIGHT_CHANNEL=chrome` (or
+`msedge`) to use an installed browser.
 
 ## Deploying
 

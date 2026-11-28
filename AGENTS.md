@@ -106,4 +106,4 @@ A task is done only when **all** of these hold:
 
 ## Current status
 
-Phase 0 (foundation) not started. No source files exist yet.
+Phase 0 (foundation) is complete as M1 Workstream A (M1-01 … M1-07): scaffold, tokens/fonts, tooling, layout/theme, shell, UI strings, and Persian text utilities. There is a temporary Persian home page so the export can be verified; M1-19 replaces it. Next: M1-08 (section config) and the rest of Workstream B.
