@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Culinote">
+  <rect width="64" height="64" rx="14" fill="#FBF7F1"/>
+  <g fill="none" stroke="#B4502A" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+    <path d="M12 28h40a20 20 0 0 1-40 0Z"/>
+    <path d="M24 20c0-4 3-5 3-8M37 20c0-4 3-5 3-8"/>
+    <path d="M12 50h40"/>
+  </g>
+</svg>
