@@ -1,0 +1,19 @@
+# Canonical tag list (docs/03-content-model.md §8).
+# Article tags must appear here (by name or synonym); unknown tags fail the build.
+tags:
+  - name: شیمی غذا
+    id: food-science
+    synonyms:
+      - شیمی آشپزی
+  - name: حرارت
+    id: heat
+  - name: واکنش قهوه‌ای شدن
+    id: browning
+  - name: سس‌ها
+    id: sauces
+    synonyms:
+      - سس
+  - name: تکنیک پایه
+    id: core-technique
+  - name: غلیظ‌کننده
+    id: thickener
