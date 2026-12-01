@@ -1,24 +1,14 @@
 import { expect, test } from '@playwright/test';
 
 /**
- * Routes delivered by later M1 workstreams (B–F). The shell links to them from
- * day one, so Next prefetches them and logs a 404 until they exist. Any 404
- * outside this list — an asset, a chunk, a font — fails the test.
+ * Routes delivered by later workstreams. The shell links to them from day one,
+ * so Next prefetches them and logs a 404 until they exist. Any 404 outside this
+ * list — an asset, a chunk, a font — fails the test.
+ *
+ * M1 Workstreams B and C shipped the section, recipe, glossary, and static
+ * pages; search arrives with Workstream D (M1-20).
  */
-const PENDING_ROUTES = [
-  '/fundamentals',
-  '/techniques',
-  '/methods',
-  '/ingredients',
-  '/science',
-  '/tips',
-  '/recipes',
-  '/glossary',
-  '/search',
-  '/about',
-  '/contact',
-  '/privacy',
-];
+const PENDING_ROUTES = ['/search'];
 
 function isPendingRoute(url: string): boolean {
   const { pathname } = new URL(url);
