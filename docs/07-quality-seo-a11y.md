@@ -108,11 +108,11 @@ Budgets are in `docs/01-product-requirements.md`. How to hold them:
 |---|---|---|
 | Unit | Vitest | `normalize`, `toPersianDigits`, `toJalali`, `slug` validation, Zod schemas, `readingTime`, TOC extraction, glossary matcher |
 | Content | Vitest (build-time) | every document parses; every `related`/`techniques`/`ref` resolves; no duplicate slugs; no Arabic yeh/kaf in content |
-| Component | Vitest + Testing Library | Callout variants, DataTable RTL, Steps numbering, SearchResults empty state |
+| Component | Vitest + `renderToStaticMarkup` | Callout variants, DataTable RTL, Steps numbering, SearchResults empty state |
 | E2E | Playwright | home → pillar → article; search finds a known term; theme persists; 404; print route renders; keyboard-only path to an article |
 | Build | CI | `typecheck` → `lint` → `test` → `build` → assert `out/` contains sitemap, feed, index, 404 |
 
-**Glossary matcher tests are mandatory** and must include: first-occurrence-only, no linking inside headings/links/code, ZWNJ variants, alias matching, overlapping terms (longest wins), and Persian/Latin boundary handling.
+**Glossary matcher tests are mandatory.** The v1 matcher (M1-18) covers first-occurrence-only, no linking inside headings/links/code/props, alias matching, no self-link on a term page, and Persian/Latin boundary handling. ZWNJ variants and overlapping terms (longest wins) are required by M2-08…M2-11, when the matcher gains normalization.
 
 ## 8. QA checklist per page type
 

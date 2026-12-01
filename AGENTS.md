@@ -106,4 +106,4 @@ A task is done only when **all** of these hold:
 
 ## Current status
 
-Phase 0 (foundation) is complete as M1 Workstream A (M1-01 … M1-07): scaffold, tokens/fonts, tooling, layout/theme, shell, UI strings, and Persian text utilities. There is a temporary Persian home page so the export can be verified; M1-19 replaces it. Next: M1-08 (section config) and the rest of Workstream B.
+Phase 0 (foundation) is complete as M1 Workstream A (M1-01 … M1-07): scaffold, tokens/fonts, tooling, layout/theme, shell, UI strings, and Persian text utilities. M1 Workstream B (M1-08 … M1-15) and Workstream C (M1-16 … M1-18) are also complete: content loader and schemas, section/pillar, article, recipe, glossary, and static-page templates, MDX component map, and the conservative glossary linker. The seed corpus is a deliberate subset (2 articles, 1 recipe, 6 glossary terms, 3 pages) that exercises every template; `docs/10-implementation-plan.md` explains why. The home page is still the Phase 0 placeholder — M1-19 replaces it. Next: M1-19, then Workstream D (search).

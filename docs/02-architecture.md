@@ -129,6 +129,9 @@ Content is cached in-memory per build. Any file inside `content/` may be used as
 | D-11 | No Tailwind `left/right` utilities anywhere | Enforced by review; prevents mirrored-layout bugs | Accepted |
 | D-12 | Noto Naskh Arabic as the display family | Gandom is discontinued/archived (2022); Noto Naskh is OFL and maintained, and covers the two display weights | Accepted |
 | D-13 | One inline pre-paint theme script in the root layout | Required for no-flash dark mode; a blocking external script would add a render-blocking request | Accepted |
+| D-14 | Glossary links are injected by a **remark** plugin that rewrites matching text nodes into `<GlossaryTerm>` JSX nodes rendered through the MDX component map; `MDXRemote` runs with `blockJS: false` and `blockDangerousJS: true` | A remark text-node rewrite preserves the original characters and never touches headings, links, code, or props; array props such as `items={['…']}` in the authoring contract need JSX attribute expressions, while `blockDangerousJS` still strips calls and evaluation | Accepted |
+| D-15 | Component tests render with `react-dom/server`'s `renderToStaticMarkup` in the Node Vitest environment instead of jsdom + Testing Library | The components are presentational and server-rendered in the export; static markup assertions need no DOM emulation and keep the test suite fast | Accepted |
+| D-16 | `npm run build` runs `scripts/flatten-rsc-segments.mjs` after `next build` | Next 16.4.6's exporter joins the per-segment payload path with `path.join`, so on Windows `/about/__PAGE__` becomes the nested `out/about/__next.about/__PAGE__.txt` while the client requests the dotted `__next.about.__PAGE__.txt`; the step rewrites the flat name and is a no-op on POSIX, so Windows previews match the deployed output | Accepted |
 
 ## 9. Known limitations
 

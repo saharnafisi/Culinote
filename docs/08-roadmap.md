@@ -10,17 +10,17 @@ Work strictly in order. Each phase has an exit condition; do not begin the next 
 
 Goal: a repository that builds, exports, and renders one Persian RTL page with the design tokens in place.
 
-- [ ] **T0.1** Initialise git, `.gitignore` (node_modules, `.next`, `out`, `.env*.local`, OS files)
-- [ ] **T0.2** Scaffold Next.js + TypeScript strict + App Router; configure `output: 'export'`, `images.unoptimized`, trailing-slash policy, and `basePath` from env
-- [ ] **T0.3** Tailwind v4 with CSS-first config; map the semantic tokens from `docs/04-design-system.md`
-- [ ] **T0.4** Self-host Vazirmatn via `next/font/local`; choose and document the display family
-- [ ] **T0.5** Root layout: `lang="fa" dir="rtl"`, metadata base, skip link, no-flash theme script
-- [ ] **T0.6** Theme toggle (light/dark/system-persisted) with no hydration warnings
-- [ ] **T0.7** `src/lib/normalize.ts` (Arabic yeh/kaf → Persian, ZWNJ handling, digits, trim) + tests
-- [ ] **T0.8** `src/lib/numerals.ts` (Persian digits) and `src/lib/dates.ts` (Jalali via `Intl`) + tests
-- [ ] **T0.9** Header, Footer, container primitives, prose wrapper
-- [ ] **T0.10** ESLint + Prettier + import alias `@/`; scripts: dev, build, preview, lint, typecheck, test
-- [ ] **T0.11** `.env.example` with `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BASE_PATH`
+- [x] **T0.1** Initialise git, `.gitignore` (node_modules, `.next`, `out`, `.env*.local`, OS files)
+- [x] **T0.2** Scaffold Next.js + TypeScript strict + App Router; configure `output: 'export'`, `images.unoptimized`, trailing-slash policy, and `basePath` from env
+- [x] **T0.3** Tailwind v4 with CSS-first config; map the semantic tokens from `docs/04-design-system.md`
+- [x] **T0.4** Self-host Vazirmatn via `next/font/local`; choose and document the display family
+- [x] **T0.5** Root layout: `lang="fa" dir="rtl"`, metadata base, skip link, no-flash theme script
+- [x] **T0.6** Theme toggle (light/dark/system-persisted) with no hydration warnings
+- [x] **T0.7** `src/lib/normalize.ts` (Arabic yeh/kaf → Persian, ZWNJ handling, digits, trim) + tests
+- [x] **T0.8** `src/lib/numerals.ts` (Persian digits) and `src/lib/dates.ts` (Jalali via `Intl`) + tests
+- [x] **T0.9** Header, Footer, container primitives, prose wrapper
+- [x] **T0.10** ESLint + Prettier + import alias `@/`; scripts: dev, build, preview, lint, typecheck, test
+- [x] **T0.11** `.env.example` with `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BASE_PATH`
 
 **Exit:** `npm run build` produces `out/`; a Persian placeholder page renders RTL in both themes; typecheck, lint, and tests pass; the year/date on the page is Jalali.
 
@@ -30,18 +30,20 @@ Goal: a repository that builds, exports, and renders one Persian RTL page with t
 
 Goal: any valid MDX file in `content/` becomes a correctly rendered static page, and invalid content fails the build with a readable error.
 
-- [ ] **T1.1** Section config (`src/lib/sections.ts`): id, Persian label, description, order, route
-- [ ] **T1.2** Zod schemas for article, recipe, glossary, path, page (`src/lib/schemas.ts`)
-- [ ] **T1.3** Loader (`src/lib/content.ts`): discovery, parse, validate, resolve references, derive reading time and TOC; in-memory cache
-- [ ] **T1.4** `generateStaticParams` for pillar landing, article, recipe, glossary, path routes
-- [ ] **T1.5** Article page: header block, prose, TOC (lg+), references, related, backlinks, prev/next
-- [ ] **T1.6** MDX component map: Callout, Steps/Step, DataTable, Figure, PullQuote, DoDont, KeyTakeaways, ScienceBox, IngredientTable
-- [ ] **T1.7** Recipe page with grouped ingredients and numbered steps
-- [ ] **T1.8** `not-found.tsx` with search entry and pillar links
-- [ ] **T1.9** Two seed documents (one article, one recipe) to exercise every component
-- [ ] **T1.10** Content validation tests: duplicate slugs, unresolved ids, missing required fields, Arabic yeh/kaf detection
+- [x] **T1.1** Section config (`src/lib/sections.ts`): id, Persian label, description, order, route
+- [x] **T1.2** Zod schemas for article, recipe, glossary, path, page (`src/lib/schemas.ts`)
+- [x] **T1.3** Loader (`src/lib/content.ts`): discovery, parse, validate, resolve references, derive reading time and TOC; in-memory cache
+- [x] **T1.4** `generateStaticParams` for pillar landing, article, recipe, glossary, path routes *(path routes ship with Phase 3; M1 scope excludes `/paths`)*
+- [x] **T1.5** Article page: header block, prose, TOC (lg+), references, related, backlinks, prev/next *(computed backlinks are M2-06)*
+- [x] **T1.6** MDX component map: Callout, Steps/Step, DataTable, Figure, PullQuote, DoDont, KeyTakeaways, ScienceBox, IngredientTable
+- [x] **T1.7** Recipe page with grouped ingredients and numbered steps
+- [x] **T1.8** `not-found.tsx` with search entry and pillar links
+- [x] **T1.9** Two seed documents (one article, one recipe) to exercise every component *(shipped as 2 articles + 1 recipe to cover both article variants and the recipe template)*
+- [x] **T1.10** Content validation tests: duplicate slugs, unresolved ids, missing required fields, Arabic yeh/kaf detection
 
 **Exit:** the two seed documents render from the exported build; a deliberately broken document fails the build naming the file and field; tests cover the failure modes.
+
+**Status:** complete as M1 Workstream B (M1-08 … M1-15). See the implementation notes in `docs/10-implementation-plan.md`.
 
 ---
 
@@ -49,14 +51,16 @@ Goal: any valid MDX file in `content/` becomes a correctly rendered static page,
 
 Goal: Persian term matching that is correct, fast, and tested. This is the highest-risk module — do it before the site is wide.
 
-- [ ] **T2.1** Glossary collection loader + `/glossary` index grouped by Persian alphabetical order
-- [ ] **T2.2** `/glossary/<slug>` term page with `DefinedTerm` data prepared
-- [ ] **T2.3** Remark/rehype plugin: match terms and aliases in body text; link first occurrence only
-- [ ] **T2.4** Skip headings, links, code, and existing component props; longest match wins on overlap
-- [ ] **T2.5** Normalized matching (ZWNJ-insensitive, yeh/kaf-insensitive) without corrupting the visible text — **preserve the original characters in output**
-- [ ] **T2.6** `<GlossaryTerm>` rendering with accessible tooltip and keyboard focus
-- [ ] **T2.7** Full test suite for the matcher (see `docs/07-quality-seo-a11y.md` §7)
-- [ ] **T2.8** Guard: no term is linked more than once per document; no self-link on a glossary page
+- [x] **T2.1** Glossary collection loader + `/glossary` index grouped by Persian alphabetical order
+- [x] **T2.2** `/glossary/<slug>` term page with `DefinedTerm` data prepared *(page ships in M1; JSON-LD is Workstream E)*
+- [x] **T2.3** Remark/rehype plugin: match terms and aliases in body text; link first occurrence only
+- [ ] **T2.4** Skip headings, links, code, and existing component props *(done in M1-18)*; longest match wins on overlap **(M2-10)**
+- [ ] **T2.5** Normalized matching (ZWNJ-insensitive, yeh/kaf-insensitive) without corrupting the visible text — **preserve the original characters in output** **(M2-08, M2-09)**
+- [ ] **T2.6** `<GlossaryTerm>` rendering with accessible tooltip and keyboard focus *(link and focus ring ship in M1; tooltip is M2-11)*
+- [ ] **T2.7** Full test suite for the matcher (see `docs/07-quality-seo-a11y.md` §7) *(v1 cases and fixtures cover M1-18; ZWNJ and overlap cases follow their features)*
+- [x] **T2.8** Guard: no term is linked more than once per document; no self-link on a glossary page
+
+> **v1 shipped in M1 Workstream C (M1-16 … M1-18).** The matcher is deliberately conservative: exact term and alias only, first occurrence, no ZWNJ folding and no overlap resolution. Those, plus tooltips, are the M2 items named above. See `docs/02-architecture.md` D-14.
 
 **Exit:** the matcher test suite passes including ZWNJ and alias cases; an article with three glossary terms renders three correct links and no false positives; build time is unaffected on 100 documents.
 

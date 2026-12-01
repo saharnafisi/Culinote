@@ -116,6 +116,18 @@ npm run typecheck && npm run lint && npm test && npm run build
 
 > M1 ships a **conservative** matcher and content written to exercise it safely. ZWNJ-insensitivity, overlap (longest-wins), and tooltips arrive in M2 (M2-08…M2-11). Do not ship a matcher that corrupts display text.
 
+**Implementation notes (M1-08…M1-18, complete)**
+
+- Section ids, labels, descriptions, order, and routes live once in `src/lib/sections.ts`; `[section]` enumerates only the six pillars and sets `dynamicParams = false`.
+- The loader validates with Zod via `z.strictObject`, rejects Arabic yeh/kaf anywhere in a document, resolves references against published records only, and reports `file → field → reason`. Drafts are excluded from routes and from reference targets.
+- Articles and recipes support optional `order`; recipes derive `totalMinutes` from prep + cook when it is omitted. Taxonomy synonyms are canonicalised and de-duplicated at load time.
+- Related content on article, recipe, and glossary templates is the **explicit** `related` / `techniques` / `seeAlso` list. Computed backlinks remain M2-06.
+- Tags render as non-link pills because `/tags` is not an M1 route. `/search` is the only linked route that still 404s until Workstream D; the home page is still the Phase 0 placeholder and is replaced by M1-19.
+- The glossary v1 remark plugin links the first exact term/alias occurrence, walks component children but not attributes, skips headings/links/code/props, preserves the source characters, and takes `excludeSlug` on term pages. ZWNJ-insensitive matching and longest-wins overlap are explicitly deferred to M2-08…M2-11.
+- To exercise every template without inventing filler, the current seed is a deliberate subset: 2 articles (`science/maillard-reaction`, `techniques/roux`), 1 recipe (`recipes/bechamel-sauce`), 6 glossary terms, and 3 pages. The Phase 6 seed counts (6 articles, 3 recipes, 10 terms in M1; 12/6/20 in the full library) are not reduced by this note.
+- Verification: the exported `out/` was inspected, not just the dev server; see the gate checklist in §3.
+- Export step: `npm run build` runs `next build` and then `scripts/flatten-rsc-segments.mjs`. Next 16.4.6 writes per-segment prefetch payloads through `path.join`, so on Windows a segment such as `/about/__PAGE__` lands at `out/about/__next.about/__PAGE__.txt` while the client requests `__next.about.__PAGE__.txt`; the script moves each payload to the flat, dot-joined name and removes the empty directory. It is a no-op where the exporter already emits flat files. Without it, every prefetch of a section, recipe, or static page logs a 404 in Windows previews. See D-16.
+
 ### Workstream D — Discovery (search only; browsing is via pillars)
 
 | ID | Task | Files | Verify | Deps | Size |
