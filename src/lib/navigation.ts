@@ -1,3 +1,4 @@
+import { sections } from './sections';
 import { strings } from './strings';
 
 export type NavItem = {
@@ -8,17 +9,13 @@ export type NavItem = {
 /**
  * Navigation sources for the current milestone.
  *
- * M1-08 (`src/lib/sections.ts`) will become the single source for pillar
- * routes; until then these lists keep the shell free of hard-coded labels.
+ * Pillar routes derive from `src/lib/sections.ts` (M1-08); the remaining lists
+ * keep the shell free of hard-coded labels.
  */
-export const pillarNav: readonly NavItem[] = [
-  { href: '/fundamentals', label: strings.pillars.fundamentals },
-  { href: '/techniques', label: strings.pillars.techniques },
-  { href: '/methods', label: strings.pillars.methods },
-  { href: '/ingredients', label: strings.pillars.ingredients },
-  { href: '/science', label: strings.pillars.science },
-  { href: '/tips', label: strings.pillars.tips },
-];
+export const pillarNav: readonly NavItem[] = sections.map((section) => ({
+  href: section.route,
+  label: section.label,
+}));
 
 export const primaryNav: readonly NavItem[] = [
   { href: '/recipes', label: strings.nav.recipes },

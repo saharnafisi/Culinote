@@ -336,3 +336,707 @@
     scroll-margin-block-start: 5rem;
   }
 }
+
+/* Template and MDX component styles (M1-12…M1-18). Logical properties only. */
+@layer components {
+  .page-header {
+    max-width: 46rem;
+  }
+
+  .page-header-eyebrow {
+    color: var(--accent);
+    font-size: var(--text-small);
+    font-weight: 500;
+  }
+
+  .page-header-description {
+    margin-block-start: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* Listing cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .card-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .card {
+    height: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    transition: border-color 150ms ease-out;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--accent);
+  }
+
+  .card-link {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+  }
+
+  .card-title {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--text);
+    transition: color 150ms ease-out;
+  }
+
+  .card-link:hover .card-title {
+    color: var(--accent);
+  }
+
+  .card-summary {
+    color: var(--text-muted);
+    font-size: var(--text-small);
+    line-height: 1.8;
+  }
+
+  /* Article grid: prose at the start, sticky TOC at the end on lg+. */
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .article-main {
+    min-width: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .article-layout {
+      grid-template-columns: minmax(0, 1fr) 16rem;
+      align-items: start;
+    }
+
+    .article-sidebar {
+      position: sticky;
+      inset-block-start: 5.5rem;
+    }
+  }
+
+  .toc {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    padding: 1rem;
+  }
+
+  .toc-title {
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-block-start: 0.75rem;
+    font-size: var(--text-small);
+  }
+
+  .toc-item a {
+    display: block;
+    min-height: 2.25rem;
+    border-inline-start: 2px solid transparent;
+    padding-block: 0.35rem;
+    padding-inline-start: 0.75rem;
+    color: var(--text-muted);
+    transition:
+      color 150ms ease-out,
+      border-color 150ms ease-out;
+  }
+
+  .toc-item a:hover {
+    border-inline-start-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .toc-item-nested {
+    padding-inline-start: 0.9rem;
+  }
+
+  /* Article header */
+  .article-header {
+    display: flex;
+    max-width: var(--container-prose);
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .article-header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .article-summary {
+    color: var(--text-muted);
+    font-size: var(--text-body);
+    line-height: 1.9;
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    color: var(--text-muted);
+    font-size: var(--text-small);
+  }
+
+  .article-reading-time {
+    color: var(--text-muted);
+    font-size: var(--text-small);
+  }
+
+  /* Badges and tags */
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    background-color: var(--accent-soft);
+    padding: 0.15rem 0.65rem;
+    color: var(--accent);
+    font-size: var(--text-caption);
+    font-weight: 500;
+  }
+
+  .level-badge-advanced {
+    background-color: var(--surface-muted);
+    color: var(--text);
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .tag-pill {
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    padding: 0.1rem 0.6rem;
+    color: var(--text-muted);
+    font-size: var(--text-caption);
+  }
+
+  /* References */
+  .references {
+    margin-block-start: 3rem;
+    border-block-start: 1px solid var(--border);
+    padding-block-start: 1.5rem;
+  }
+
+  .references-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-block-start: 1rem;
+    padding-inline-start: 1.5rem;
+    list-style-type: persian;
+    color: var(--text-muted);
+    font-size: var(--text-small);
+  }
+
+  .reference-title {
+    color: var(--text);
+  }
+
+  .reference-url {
+    display: block;
+    direction: ltr;
+    text-align: start;
+    font-size: var(--text-caption);
+    overflow-wrap: anywhere;
+  }
+
+  /* Related content */
+  .related {
+    margin-block-start: 3rem;
+  }
+
+  .related .card-grid {
+    margin-block-start: 1rem;
+  }
+
+  /* Previous / next */
+  .prev-next {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-block-start: 3rem;
+    border-block-start: 1px solid var(--border);
+    padding-block-start: 1.5rem;
+  }
+
+  .prev-next-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+  }
+
+  .prev-next-next {
+    justify-content: flex-end;
+    text-align: end;
+  }
+
+  .prev-next-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .prev-next-label {
+    color: var(--text-muted);
+    font-size: var(--text-caption);
+  }
+
+  .prev-next-title {
+    color: var(--text);
+    font-size: var(--text-small);
+    transition: color 150ms ease-out;
+  }
+
+  .prev-next-link:hover .prev-next-title {
+    color: var(--accent);
+  }
+
+  /* Recipe template */
+  .recipe {
+    max-width: 52rem;
+  }
+
+  .recipe-category {
+    color: var(--text-muted);
+    font-size: var(--text-small);
+  }
+
+  .recipe-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-block-start: 0.5rem;
+    border-block: 1px solid var(--border);
+    padding-block: 0.9rem;
+  }
+
+  @media (min-width: 40rem) {
+    .recipe-meta {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .recipe-meta dt {
+    color: var(--text-muted);
+    font-size: var(--text-caption);
+  }
+
+  .recipe-meta dd {
+    font-size: var(--text-small);
+  }
+
+  .recipe-section {
+    margin-block-start: 2.5rem;
+  }
+
+  .recipe-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-block-start: 1rem;
+    padding-inline-start: 1.75rem;
+    list-style-type: persian;
+  }
+
+  .step-title {
+    font-weight: 600;
+  }
+
+  .step-timer {
+    display: inline-flex;
+    margin-block-start: 0.25rem;
+    border-radius: 9999px;
+    background-color: var(--surface-muted);
+    padding: 0.05rem 0.6rem;
+    color: var(--text-muted);
+    font-size: var(--text-caption);
+  }
+
+  .bullet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-block-start: 0.75rem;
+    padding-inline-start: 1.5rem;
+    list-style-type: disc;
+  }
+
+  .recipe-tips {
+    border-radius: var(--radius-md);
+    background-color: var(--surface-muted);
+    padding: 1rem 1.25rem;
+  }
+
+  .recipe-card-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    border-block-start: 0;
+    border-end-start-radius: var(--radius-md);
+    border-end-end-radius: var(--radius-md);
+    padding: 0.6rem 1.25rem;
+    color: var(--text-muted);
+    font-size: var(--text-caption);
+  }
+
+  .recipe-card .card {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  /* Glossary */
+  .glossary-index {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    margin-block-start: 2.5rem;
+  }
+
+  .glossary-letter {
+    color: var(--accent);
+    font-size: var(--text-h2);
+  }
+
+  .glossary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-block-start: 0.75rem;
+  }
+
+  .glossary-term-link {
+    color: var(--text);
+    font-size: var(--text-h3);
+    font-weight: 600;
+  }
+
+  .glossary-term-link:hover {
+    color: var(--accent);
+  }
+
+  .glossary-aliases {
+    margin-inline-start: 0.5rem;
+    color: var(--text-muted);
+    font-size: var(--text-caption);
+  }
+
+  .glossary-definition {
+    margin-block-start: 0.35rem;
+    color: var(--text-muted);
+  }
+
+  .glossary-definition-lead {
+    max-width: 60ch;
+    margin-block-start: 1rem;
+    color: var(--text);
+    font-size: var(--text-body);
+  }
+
+  .glossary-term {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  .glossary-term:hover {
+    color: var(--accent-hover);
+  }
+
+  .empty-state {
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  /* MDX: callout */
+  .callout {
+    border: 1px solid var(--border);
+    border-inline-start: 3px solid var(--accent);
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+
+  .callout-title {
+    color: var(--accent);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .callout-body {
+    margin-block-start: 0.35rem;
+    font-size: var(--text-small);
+  }
+
+  .callout-warning {
+    border-inline-start-color: var(--danger);
+  }
+
+  .callout-warning .callout-title {
+    color: var(--danger);
+  }
+
+  .callout-science {
+    border-inline-start-color: var(--gold);
+  }
+
+  .callout-science .callout-title {
+    color: var(--gold);
+  }
+
+  .callout-tip {
+    border-inline-start-color: var(--success);
+  }
+
+  .callout-tip .callout-title {
+    color: var(--success);
+  }
+
+  /* MDX: steps */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-inline-start: 1.75rem;
+    list-style-type: persian;
+  }
+
+  .step-body {
+    margin-block-start: 0.2rem;
+  }
+
+  /* MDX: data table */
+  .data-table {
+    margin-block: 1.5rem;
+  }
+
+  .data-table-scroll {
+    overflow-x: auto;
+  }
+
+  .data-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+  }
+
+  .data-table caption {
+    caption-side: top;
+    padding-block-end: 0.5rem;
+    text-align: start;
+    color: var(--text-muted);
+    font-size: var(--text-caption);
+  }
+
+  .data-table th,
+  .data-table td {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .data-table thead th {
+    background-color: var(--surface-muted);
+    font-weight: 600;
+  }
+
+  /* MDX: figure */
+  .mdx-figure {
+    margin-block: 1.75rem;
+  }
+
+  .mdx-figure img {
+    border-radius: var(--radius-md);
+  }
+
+  .mdx-figure figcaption {
+    margin-block-start: 0.6rem;
+    color: var(--text-muted);
+    font-size: var(--text-caption);
+  }
+
+  .mdx-figure-credit {
+    display: block;
+  }
+
+  /* MDX: pull quote */
+  .pull-quote {
+    margin-block: 2rem;
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: 1.25rem;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    line-height: 1.7;
+  }
+
+  /* MDX: do / don't */
+  .do-dont {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1.75rem;
+  }
+
+  @media (min-width: 40rem) {
+    .do-dont {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .do-dont-column {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+  }
+
+  .do-dont-do {
+    border-block-start: 3px solid var(--success);
+  }
+
+  .do-dont-dont {
+    border-block-start: 3px solid var(--danger);
+  }
+
+  .do-dont-label {
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .do-dont-do .do-dont-label {
+    color: var(--success);
+  }
+
+  .do-dont-dont .do-dont-label {
+    color: var(--danger);
+  }
+
+  .do-dont-body {
+    margin-block-start: 0.4rem;
+    font-size: var(--text-small);
+  }
+
+  /* MDX: key takeaways */
+  .key-takeaways {
+    margin-block-start: 2.5rem;
+    border-radius: var(--radius-md);
+    background-color: var(--surface-muted);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .key-takeaways-title {
+    font-size: var(--text-h3);
+  }
+
+  .key-takeaways ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-block-start: 0.75rem;
+    padding-inline-start: 1.5rem;
+    list-style-type: disc;
+  }
+
+  /* MDX: science box */
+  .science-box {
+    margin-block: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+  }
+
+  .science-box summary {
+    cursor: pointer;
+    padding: 0.85rem 1.15rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .science-box-body {
+    padding: 0 1.15rem 1rem;
+  }
+
+  /* Ingredients (recipe template and <IngredientTable>) */
+  .ingredient-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-block-start: 1rem;
+  }
+
+  .ingredient-group-title {
+    font-size: var(--text-h3);
+  }
+
+  .ingredient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-block-start: 0.5rem;
+  }
+
+  .ingredient-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem;
+    border-block-end: 1px dashed var(--border);
+    padding-block-end: 0.35rem;
+  }
+
+  .ingredient-quantity {
+    min-width: 3.5rem;
+    font-weight: 600;
+  }
+
+  .ingredient-unit {
+    color: var(--text-muted);
+    font-size: var(--text-small);
+  }
+
+  .ingredient-name {
+    flex: 1 1 auto;
+  }
+
+  .ingredient-note {
+    color: var(--text-muted);
+    font-size: var(--text-caption);
+  }
+}
