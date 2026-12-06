@@ -7,8 +7,11 @@ import { IngredientTable } from '@/components/mdx/ingredient-table';
 import { MdxContent } from '@/components/mdx/mdx-content';
 import { References } from '@/components/layout/references';
 import { RelatedContent } from '@/components/layout/related-content';
+import { JsonLd } from '@/components/seo/json-ld';
 import { getContent } from '@/lib/content';
+import { breadcrumbJsonLd, homeBreadcrumb, recipeJsonLd } from '@/lib/json-ld';
 import { toPersianDigits } from '@/lib/numerals';
+import { createMetadata, recipeTitle } from '@/lib/seo';
 import { strings } from '@/lib/strings';
 
 export const dynamicParams = false;
@@ -25,10 +28,11 @@ export async function generateMetadata({ params }: RecipePageProps): Promise<Met
   const { slug } = await params;
   const recipe = getContent().getRecipe(slug);
   if (!recipe) return {};
-  return {
-    title: recipe.seo?.title ?? recipe.title,
+  return createMetadata({
+    title: recipeTitle(recipe.seo?.title ?? recipe.title),
     description: recipe.seo?.description ?? recipe.summary,
-  };
+    path: recipe.href,
+  });
 }
 
 function minutes(value: number): string {
@@ -41,8 +45,17 @@ export default async function RecipePage({ params }: RecipePageProps) {
   if (!recipe) notFound();
 
   return (
-    <Container className="py-12 lg:py-16">
-      <article className="recipe">
+    <>
+      <JsonLd data={recipeJsonLd(recipe)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          homeBreadcrumb,
+          { name: strings.nav.recipes, href: '/recipes' },
+          { name: recipe.title, href: recipe.href },
+        ])}
+      />
+      <Container className="py-12 lg:py-16">
+        <article className="recipe">
         <header className="article-header">
           <div className="article-header-top">
             <LevelBadge level={recipe.difficulty} />
@@ -135,7 +148,8 @@ export default async function RecipePage({ params }: RecipePageProps) {
           headingId="techniques-heading"
         />
         <References references={recipe.references} />
-      </article>
-    </Container>
+        </article>
+      </Container>
+    </>
   );
 }

@@ -1,21 +1,32 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { JsonLd } from '@/components/seo/json-ld';
 import { Container } from '@/components/ui/container';
 import { EmptyState } from '@/components/ui/empty-state';
 import { PageHeader } from '@/components/ui/page-header';
 import { getGlossaryGroups } from '@/lib/glossary';
+import { breadcrumbJsonLd, homeBreadcrumb } from '@/lib/json-ld';
+import { createMetadata } from '@/lib/seo';
 import { strings } from '@/lib/strings';
 
-export const metadata: Metadata = {
-  title: strings.glossary.indexTitle,
+export const metadata: Metadata = createMetadata({
+  title: strings.seo.glossaryIndexTitle,
   description: strings.glossary.indexIntro,
-};
+  path: '/glossary',
+});
 
 export default function GlossaryPage() {
   const groups = getGlossaryGroups();
 
   return (
-    <Container className="py-12 lg:py-16">
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          homeBreadcrumb,
+          { name: strings.nav.glossary, href: '/glossary' },
+        ])}
+      />
+      <Container className="py-12 lg:py-16">
       <PageHeader title={strings.glossary.indexTitle} description={strings.glossary.indexIntro} />
       {groups.length === 0 ? (
         <div className="mt-10">
@@ -50,6 +61,7 @@ export default function GlossaryPage() {
           })}
         </div>
       )}
-    </Container>
+      </Container>
+    </>
   );
 }

@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { JsonLd } from '@/components/seo/json-ld';
 import { ArticleCard } from '@/components/ui/article-card';
 import { Container } from '@/components/ui/container';
 import { EmptyState } from '@/components/ui/empty-state';
 import { PageHeader } from '@/components/ui/page-header';
 import { getContent } from '@/lib/content';
+import { breadcrumbJsonLd, homeBreadcrumb } from '@/lib/json-ld';
 import { SECTION_IDS, getSection, isSectionId } from '@/lib/sections';
+import { createMetadata, siteTitle } from '@/lib/seo';
 import { strings } from '@/lib/strings';
 
 export const dynamicParams = false;
@@ -22,7 +25,11 @@ export async function generateMetadata({ params }: SectionPageProps): Promise<Me
   const { section } = await params;
   if (!isSectionId(section)) return {};
   const config = getSection(section);
-  return { title: config.label, description: config.description };
+  return createMetadata({
+    title: siteTitle(config.label),
+    description: config.description,
+    path: config.route,
+  });
 }
 
 export default async function SectionPage({ params }: SectionPageProps) {
@@ -33,21 +40,29 @@ export default async function SectionPage({ params }: SectionPageProps) {
   const articles = getContent().getArticlesBySection(section);
 
   return (
-    <Container className="py-12 lg:py-16">
-      <PageHeader title={config.label} description={config.description} />
-      <section className="mt-10" aria-label={strings.listing.articlesHeading}>
-        {articles.length === 0 ? (
-          <EmptyState message={strings.listing.emptySection} />
-        ) : (
-          <ul className="card-grid">
-            {articles.map((article) => (
-              <li key={article.id}>
-                <ArticleCard article={article} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    </Container>
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          homeBreadcrumb,
+          { name: config.label, href: config.route },
+        ])}
+      />
+      <Container className="py-12 lg:py-16">
+        <PageHeader title={config.label} description={config.description} />
+        <section className="mt-10" aria-label={strings.listing.articlesHeading}>
+          {articles.length === 0 ? (
+            <EmptyState message={strings.listing.emptySection} />
+          ) : (
+            <ul className="card-grid">
+              {articles.map((article) => (
+                <li key={article.id}>
+                  <ArticleCard article={article} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </Container>
+    </>
   );
 }

@@ -1,20 +1,21 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { JsonLd } from '@/components/seo/json-ld';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { notoNaskhArabic, vazirmatn } from '@/lib/fonts';
+import { websiteJsonLd } from '@/lib/json-ld';
+import { HOME_TITLE } from '@/lib/seo';
+import { siteOrigin } from '@/lib/site';
 import { strings } from '@/lib/strings';
 import { themeInitScript } from '@/lib/theme-script';
 import '@/styles/globals.css';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: strings.site.name,
-    template: `%s | ${strings.site.name}`,
-  },
+  metadataBase: new URL(siteOrigin),
+  // Route-level metadata composes the documented title pattern; no template is
+  // applied here because recipes and glossary terms use different suffixes.
+  title: HOME_TITLE,
   description: strings.site.description,
   applicationName: strings.site.name,
   formatDetection: { telephone: false },
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           exception recorded in docs/09-engineering-standards.md §15.
         */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <JsonLd data={websiteJsonLd()} />
       </head>
       <body className="flex min-h-dvh flex-col bg-bg text-text">
         <a

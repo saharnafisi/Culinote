@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation';
 import { MdxContent } from '@/components/mdx/mdx-content';
+import { JsonLd } from '@/components/seo/json-ld';
 import { Container } from '@/components/ui/container';
 import { PageHeader } from '@/components/ui/page-header';
 import { getContent } from '@/lib/content';
+import { breadcrumbJsonLd, homeBreadcrumb } from '@/lib/json-ld';
 
 type StaticPageProps = {
   /** Slug from `content/pages/<slug>.mdx`. */
@@ -15,11 +17,16 @@ export async function StaticPage({ slug }: StaticPageProps) {
   if (!page) notFound();
 
   return (
-    <Container className="py-12 lg:py-16">
-      <PageHeader title={page.title} description={page.summary} />
-      <div className="prose mt-8">
-        <MdxContent source={page.body} />
-      </div>
-    </Container>
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([homeBreadcrumb, { name: page.title, href: page.href }])}
+      />
+      <Container className="py-12 lg:py-16">
+        <PageHeader title={page.title} description={page.summary} />
+        <div className="prose mt-8">
+          <MdxContent source={page.body} />
+        </div>
+      </Container>
+    </>
   );
 }
