@@ -11,6 +11,9 @@ dist/
 *.tsbuildinfo
 next-env.d.ts
 
+# generated at build time by scripts/build-search-index.ts
+public/search-index.json
+
 # local environment
 .env*.local
 .env.local
