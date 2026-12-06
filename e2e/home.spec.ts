@@ -5,10 +5,10 @@ import { expect, test } from '@playwright/test';
  * so Next prefetches them and logs a 404 until they exist. Any 404 outside this
  * list — an asset, a chunk, a font — fails the test.
  *
- * M1 Workstreams B and C shipped the section, recipe, glossary, and static
- * pages; search arrives with Workstream D (M1-20).
+ * M1 Workstreams B–E shipped every route the shell links to, so this list is
+ * empty. Keep it for future routes that are linked before they exist.
  */
-const PENDING_ROUTES = ['/search'];
+const PENDING_ROUTES: readonly string[] = [];
 
 function isPendingRoute(url: string): boolean {
   const { pathname } = new URL(url);
