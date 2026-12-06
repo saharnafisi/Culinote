@@ -2,7 +2,7 @@
 
 A Persian-language, fully static reference site for cooking fundamentals — techniques, ingredient knowledge, cooking methods, professional tips, and culinary science — with recipes, a glossary, and learning paths.
 
-> **Status:** M1 Workstream A (foundation) is in place. The shell and a temporary Persian home page export from `out/`; routes and content arrive in Workstreams B–F, and M1-19 replaces the temporary home page. Start with [`AGENTS.md`](./AGENTS.md) and [`docs/08-roadmap.md`](./docs/08-roadmap.md).
+> **Status:** M1 Workstreams A–E are complete: foundation, content pipeline and templates, the real home page, search, metadata, structured data, sitemap, robots, feed, and the static OG image all export from `out/`. The seed corpus remains a deliberate subset that exercises every template; launch content (Workstream F) and the CMS/deploy gate are next. Start with [`AGENTS.md`](./AGENTS.md) and [`docs/08-roadmap.md`](./docs/08-roadmap.md).
 
 ## What it is
 
@@ -37,9 +37,10 @@ Next.js App Router · TypeScript · Tailwind CSS v4 · MDX (`next-mdx-remote/rsc
 ```bash
 npm install
 npx playwright install chromium   # once, for e2e
-npm run dev          # http://localhost:3000
-npm run build        # static export → out/
+npm run dev          # rebuilds the search index, then http://localhost:3000
+npm run build        # rebuilds the index, static export → out/
 npm run preview      # serve the real static build
+npm run index:search # rebuild public/search-index.json only
 npm run cms          # Sveltia local backend at :8081 (Workstream G)
 ```
 

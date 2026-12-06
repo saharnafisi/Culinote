@@ -170,7 +170,7 @@ Update in the same change when you alter:
 - `left/right` Tailwind utilities or `direction: ltr` on a layout wrapper
 - Persian strings hard-coded in components
 - `any`, `@ts-ignore`, `eslint-disable` without a written reason
-- `dangerouslySetInnerHTML` outside the MDX renderer — one exception: the pre-paint theme bootstrap in `src/app/layout.tsx`, required by `docs/04-design-system.md` §9 so dark mode never flashes
+- `dangerouslySetInnerHTML` outside the MDX renderer — two exceptions: the pre-paint theme bootstrap in `src/app/layout.tsx`, required by `docs/04-design-system.md` §9 so dark mode never flashes, and the JSON-LD script in `src/components/seo/json-ld.tsx` (D-17), which must be a `<script type="application/ld+json">` and escapes `<` in validated data
 - Reading files outside `lib/content.ts`
 - Fetching content at runtime
 - Auto-slug from a Persian title
