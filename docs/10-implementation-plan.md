@@ -53,6 +53,8 @@ This is cumulative. M1 establishes it; M2 and M3 must keep it true.
 
 If a gate item cannot pass, the milestone is not finished — reduce scope rather than ship it broken.
 
+**M1 status of items 2 and 10:** both require a public URL and a human CMS session. No deploy target has been chosen (a deliberate M1 decision) and no editor has yet exercised the CMS UI, so both are recorded as **unverified** rather than silently ticked. Every other item was verified against the exported `out/`; the evidence is in `docs/10-implementation-plan.md` §4, Workstream H.
+
 ---
 
 ## 4. Milestone 1 · Launchable Core
@@ -157,33 +159,82 @@ npm run typecheck && npm run lint && npm test && npm run build
 | M1-24 | `sitemap.ts`, `robots.ts`, `feed.xml/route.ts` (`dynamic = 'force-static'`); drafts and `/search` excluded; `/admin/` disallowed | `src/app/{sitemap,robots}.ts`, `src/app/feed.xml/route.ts` | Present in `out/` with absolute URLs | M1-22 | M |
 | M1-25 | Static OG image (1200×630, Persian text baked in an editor — never `next/og`); `og:locale = fa_IR` | image asset, `seo.ts` | No dynamic OG route | M1-22 | S |
 
-### Workstream F — Launch content (real, referenced, complete)
+### Workstream F — Launch content (real, referenced, complete) ✅ complete (M1-26 … M1-29)
 
 | ID | Task | Files | Verify | Deps | Size |
 |---|---|---|---|---|---|
-| M1-26 | `content/taxonomy.yml` — canonical tags + stable Latin ids | `content/taxonomy.yml` | Validator accepts every launch tag | M1-09 | S |
-| M1-27 | 6 articles, one per pillar, each with `<KeyTakeaways>` and references where required | `content/<pillar>/*.mdx` | Authoring checklist `docs/03-content-model.md` §12 | M1-26 | L |
-| M1-28 | 3 recipes + 10 glossary terms covering the technical terms used in the 6 articles | `content/recipes/*.mdx`, `content/glossary/*.mdx` | Every technical term used exists in the glossary | M1-27 | L |
-| M1-29 | 3 pages (about, contact, privacy) + covers and figures with alt text and explicit dimensions | `content/pages/*.mdx`, `public/images/**` | Pages export; images sized; alt describes content | M1-26 | M |
+| M1-26 ✅ | `content/taxonomy.yml` — canonical tags + stable Latin ids | `content/taxonomy.yml` | Validator accepts every launch tag | M1-09 | S |
+| M1-27 ✅ | 6 articles, one per pillar, each with `<KeyTakeaways>` and references where required | `content/<pillar>/*.mdx` | Authoring checklist `docs/03-content-model.md` §12 | M1-26 | L |
+| M1-28 ✅ | 3 recipes + 10 glossary terms covering the technical terms used in the 6 articles | `content/recipes/*.mdx`, `content/glossary/*.mdx` | Every technical term used exists in the glossary | M1-27 | L |
+| M1-29 ✅ (deviations) | 3 pages (about, contact, privacy) + covers and figures with alt text and explicit dimensions | `content/pages/*.mdx`, `public/images/**` | Pages export; images sized; alt describes content | M1-26 | M |
 
 > Content is authored, not generated. If a reference cannot be verified, leave it out and flag it.
+
+**Implementation notes (M1-26…M1-29)**
+
+- Launch corpus: 7 articles — one per pillar (`fundamentals/mise-en-place`, `techniques/roux`, `methods/heat-transfer`, `ingredients/salt`, `science/maillard-reaction`, `tips/knife-sharpening`) plus `techniques/thermal-shock`, which the two new recipes need as a resolvable `techniques` target. Every article carries `<KeyTakeaways>`; methods, ingredients, techniques, and science articles carry `references`.
+- 3 recipes (`bechamel-sauce`, `persian-steamed-rice`, `perfect-boiled-eggs`) and **12** glossary terms — 2 over the M1 target of 10. The extra terms (`tabesh`, `osmosis`) are used by the new articles and would otherwise be undefined. The roadmap's "12" figure for M2 is now met ahead of schedule; M2 should not reduce it.
+- `content/taxonomy.yml` holds 14 canonical tags with Latin ids. The unused `یخچال` tag was dropped.
+- **Deviation (figures):** `generate_image` is unusable in this environment (permanent `Invalid credential`). The six required figures are hand-authored SVG diagrams (1200×675, explicit `width`/`height`, Persian labels) in `public/images/{fundamentals,methods,ingredients,tips,recipes}/`. They are explanatory, not decorative, and every one has descriptive alt text.
+- **Deviation (covers):** no template renders `cover` — only the recipe JSON-LD consumes it — so no cover images were produced. Adding a hero renderer is not an M1 task; record it for M2 with the image pipeline (M2-12). The schema keeps validating `cover`/`coverAlt`.
+- Three pages were materially expanded rather than created as stubs: `about`, `contact`, `privacy` all carry real Persian prose consistent with what the site actually does (no tracking, no accounts).
 
 ### Workstream G — CMS, CI, deploy
 
 | ID | Task | Files | Verify | Deps | Size |
 |---|---|---|---|---|---|
-| M1-30 | `public/admin/index.html` (Sveltia, pinned) + `config.yml` mirroring the schema exactly, Persian hints, `draft` default `true`, preview disabled | `public/admin/*` | Validation checklist `docs/06-cms-sveltia.md` §9 | M1-09 | L |
-| M1-31 | Local backend (`npm run cms`) verified; production config does not enable it; PAT auth documented | config, `docs/06-cms-sveltia.md` | Create/edit/delete round-trips locally | M1-30 | M |
-| M1-32 | GitHub Actions: install → typecheck → lint → test → build → assert `out/` contains sitemap, feed, index, 404 → upload artifact | `.github/workflows/ci.yml` | Green on `main` | M1-24 | M |
-| M1-33 | Deploy `out/` to the chosen host; document root vs subpath and `NEXT_PUBLIC_*`; verify live URL | `README.md`, deploy config | Public URL serves the site | M1-32 | M |
+| M1-30 ✅ | `public/admin/index.html` (Sveltia, pinned) + `config.yml` mirroring the schema exactly, Persian hints, `draft` default `true`, preview disabled | `public/admin/*` | Validation checklist `docs/06-cms-sveltia.md` §9 | M1-09 | L |
+| M1-31 ✅ (deviation) | Local backend (`npm run cms`) verified; production config does not enable it; PAT auth documented | config, `docs/06-cms-sveltia.md` | Create/edit/delete round-trips locally | M1-30 | M |
+| M1-32 ✅ | GitHub Actions: install → typecheck → lint → test → build → assert `out/` contains sitemap, feed, index, 404 → upload artifact | `.github/workflows/ci.yml` | Green on `main` | M1-24 | M |
+| M1-33 ⚠️ documented, no deploy | Deploy `out/` to the chosen host; document root vs subpath and `NEXT_PUBLIC_*`; verify live URL | `README.md`, deploy config | Public URL serves the site | M1-32 | M |
+
+**Implementation notes (M1-30…M1-33)**
+
+- Sveltia is pinned to `@sveltia/cms@5.6.2` from unpkg (verified reachable). `config.yml` was validated three ways: it parses as YAML, its field sets/defaults/patterns match `src/lib/schemas.ts`, and it passes Ajv validation against the official Sveltia 5.6.2 `CmsConfig` JSON schema. The production config uses `auth_methods: [token]` and contains **no** `local_backend`, no `locale`, and no preview.
+- **Deviation (M1-31):** Sveltia v5 ignores `local_backend` and has no `decap-server` equivalent, so `npm run cms` does not exist and the Decap local-proxy workflow in the original spec is not reproducible. Local editing is `npm run dev` → `http://localhost:3000/admin/index.html` → **Work with Local Repository** in a Chromium-based browser (File System Access API). `docs/06-cms-sveltia.md` §3–§9 were rewritten accordingly.
+- The interactive create/edit/delete round-trip is **not** verified: it needs a human in Chromium, either picking a directory or supplying a GitHub token. It stays open in the `docs/06-cms-sveltia.md` §9 checklist and in §3 item 10 below.
+- **Deviation (M1-33):** there is no deploy target yet, by decision. CI builds and uploads the export as an artifact, and `README.md` documents root vs subpath hosting and both `NEXT_PUBLIC_*` variables, driven by GitHub **repository variables** so no host is hard-coded. The live-URL verifications (gate items 2 and 10) are recorded as **unverified**.
 
 ### Workstream H — Production gate
 
 | ID | Task | Verify | Deps | Size |
 |---|---|---|---|---|
-| M1-34 | Responsive + RTL pass at 360 / 768 / 1280 both themes | Screenshots per template | M1-33 | M |
-| M1-35 | Keyboard pass, contrast check, landmarks, `lang` boundaries, 404 review | Notes + fixes | M1-33 | M |
-| M1-36 | Run §3 gate on the deployed URL; record evidence; fix or cut scope | Signed-off checklist | M1-34, M1-35 | M |
+| M1-34 ✅ | Responsive + RTL pass at 360 / 768 / 1280 both themes | Screenshots per template | M1-33 | M |
+| M1-35 ✅ | Keyboard pass, contrast check, landmarks, `lang` boundaries, 404 review | Notes + fixes | M1-33 | M |
+| M1-36 ✅ (2 items unverified) | Run §3 gate on the deployed URL; record evidence; fix or cut scope | Signed-off checklist | M1-34, M1-35 | M |
+
+**Gate evidence (exported `out/`, served by `npm run preview` at `http://127.0.0.1:4173`)**
+
+Reproducible scripts added for this gate:
+
+| Command | What it proves |
+|---|---|
+| `npm run typecheck` / `lint` / `test` | 108 unit tests pass |
+| `npm run build` | 41 static pages; search index rebuilt (22 records) |
+| `npx tsx scripts/audit-export.ts` | 39 HTML files: no broken internal links, no `<img>` without alt or dimensions, no duplicate title/description/canonical; noindex pages declare no canonical |
+| `npx tsx scripts/check-contrast.ts` | every token pair meets 4.5:1 (3:1 for non-text) in both themes, read from `globals.css` |
+| `npm run test:e2e` | 20 Playwright tests: RTL and no overflow at 360/768/1280 × light/dark on all 9 templates with screenshots in `test-results/gate/`, theme cycle + persistence, computed contrast on every template, skip link and a full tab walk with visible focus, landmarks and `lang="en"` direction, 404 response and `noindex`, every sitemap URL returns 200 with a canonical |
+
+Gate item by item:
+
+1. ✅ Typecheck, lint, test, build pass.
+2. ⚠️ **Unverified as a public URL** — no host chosen. Verified against the exported `out/` served by `npm run preview` (not the dev server).
+3. ✅ Every sitemap route returns 200; no broken internal links (audit script); unknown routes return a real 404 with the 404 page.
+4. ✅ RTL correct at 360/768/1280 in both themes, no horizontal overflow, screenshots per template.
+5. ✅ No hydration warnings or console errors in any Playwright run.
+6. ✅ Skip link is the first Tab target and moves focus to `#main-content`; every focus stop has a visible ring.
+7. ✅ Computed contrast passes on every template in both themes; two light-theme tokens were fixed to get there (see below).
+8. ✅ Unique title, description, and canonical on every indexable route.
+9. ✅ No placeholder or "coming soon" text; references present on every science/method/technique/ingredient article; figures have real captions and alt text.
+10. ⚠️ **Unverified** — the CMS round-trip needs a human in Chromium (§9 checklist).
+11. ✅ These notes, `docs/06-cms-sveltia.md`, `README.md`, and `docs/08-roadmap.md` updated.
+
+**Defects found by the gate and fixed**
+
+- Light theme `--gold` (`#a9721a`) was 3.85:1 on `--bg`; darkened to `#8a5c12` (5.44:1). It is only used for the science callout title and a border.
+- Light theme `--accent` (`#b4502a`) was 4.10:1 on `--accent-soft` and 4.38:1 on `--surface-muted`; darkened to `#ab4a25`. The level badge now uses `--accent-hover` for text.
+- `Step` rendered its title as `<p>` inside children that may themselves be a Markdown paragraph, so the browser closed the title element early and step headings fell back to unstyled body text on the two recipes that pass `<p>` children. Now `<div>`, with a regression test.
+
 
 ---
 

@@ -106,4 +106,21 @@ A task is done only when **all** of these hold:
 
 ## Current status
 
-Phase 0 (foundation) is complete as M1 Workstream A (M1-01 … M1-07): scaffold, tokens/fonts, tooling, layout/theme, shell, UI strings, and Persian text utilities. M1 Workstream B (M1-08 … M1-15) and Workstream C (M1-16 … M1-18) are also complete: content loader and schemas, section/pillar, article, recipe, glossary, and static-page templates, MDX component map, and the conservative glossary linker. Workstream D and E (M1-19 … M1-25) are complete: the real home page, the build-time search index and `/search`, the metadata factory, JSON-LD, sitemap, robots, feed, and the static OG image. The seed corpus is a deliberate subset (2 articles, 1 recipe, 6 glossary terms, 3 pages) that exercises every template; `docs/10-implementation-plan.md` explains why. Next: Workstream F (launch content), then the CMS/deploy gate.
+Milestone 1 is complete apart from two items that need a deployed URL and a human editor session (see below). All of M1 ships: scaffold, tokens/fonts, tooling, layout/theme, shell, UI strings, Persian text utilities, content loader and schemas, section/pillar, article, recipe, glossary and static-page templates, MDX component map, the conservative glossary linker, the real home page, the build-time search index and `/search`, the metadata factory, JSON-LD, sitemap, robots, feed, the static OG image, launch content, and the Sveltia CMS configuration. CI (`.github/workflows/ci.yml`) runs typecheck → lint → test → build, asserts the export's entry points, and uploads `out/` as an artifact.
+
+Launch corpus: 7 articles (one per pillar plus `techniques/thermal-shock`), 3 recipes, 12 glossary terms, 3 pages, 14 canonical tags — 41 exported pages.
+
+Two M1 items are deliberately **unverified** because they need infrastructure that was descoped by decision:
+
+- **Deploy / live URL.** No host has been chosen. `README.md` documents root vs subpath hosting and the `NEXT_PUBLIC_*` repository variables, and the production gate ran against the exported `out/` via `npm run preview`, not a public URL.
+- **CMS round-trip.** Needs a human in a Chromium-based browser with either a directory pick or a GitHub token. Static validation of `public/admin/config.yml` passes.
+
+Next: choose a host, then M2 (paths, tags, filters, related/backlinks, glossary v2, print, image pipeline).
+
+### Gate helpers (run these after any content or style change)
+
+| Command | Purpose |
+|---|---|
+| `npx tsx scripts/audit-export.ts` | Broken internal links, missing `alt`/dimensions, duplicate title/description/canonical in `out/` |
+| `npx tsx scripts/check-contrast.ts` | Every design-token pair meets 4.5:1 in both themes |
+| `npm run test:e2e` | Builds and serves `out/`, then checks RTL/overflow at 360/768/1280 × both themes, contrast, keyboard, landmarks, 404, and the sitemap |

@@ -119,14 +119,16 @@ Goal: the site is comfortable, accessible, and printable on real devices.
 
 Goal: the site is genuinely useful, not a demo shell. Facts must be correct and referenced.
 
-- [ ] **T6.1** `content/taxonomy.yml` finalised
-- [ ] **T6.2** 20 glossary terms (list in `docs/03-content-model.md` §13)
-- [ ] **T6.3** 12 articles across six pillars
-- [ ] **T6.4** 6 recipes, each linked to its technique/science articles
-- [ ] **T6.5** 2 learning paths with verified ordering
-- [ ] **T6.6** 3 pages: about, contact, privacy
-- [ ] **T6.7** Editorial review of every document against `docs/05-persian-editorial-guide.md` §10
-- [ ] **T6.8** Image set: covers and figures, optimized, with alt text
+M1 requirement is the smaller launch corpus (6 articles, 3 recipes, 10 terms, 3 pages); the Phase 6 counts below are the full-library target for M2/M3.
+
+- [x] **T6.1** `content/taxonomy.yml` finalised *(M1: 14 canonical tags with Latin ids; can grow without breaking URLs)*
+- [ ] **T6.2** 20 glossary terms (list in `docs/03-content-model.md` §13) *(12 shipped in M1)*
+- [ ] **T6.3** 12 articles across six pillars *(7 shipped in M1: one per pillar + `techniques/thermal-shock`)*
+- [ ] **T6.4** 6 recipes, each linked to its technique/science articles *(3 shipped in M1)*
+- [ ] **T6.5** 2 learning paths with verified ordering *(M2)*
+- [x] **T6.6** 3 pages: about, contact, privacy
+- [ ] **T6.7** Editorial review of every document against `docs/05-persian-editorial-guide.md` §10 *(M1 content authored to the guide; the formal review pass is M3-16)*
+- [ ] **T6.8** Image set: covers and figures, optimized, with alt text *(M1 figures are six authored SVG diagrams with alt text and explicit dimensions; cover rendering and the image pipeline are M2-12. `generate_image` is unavailable here, so raster art is out of scope)*
 
 **Exit:** every article has `<KeyTakeaways>` and references where required; no unresolved ids; no Arabic yeh/kaf; glossary coverage for every technical term used.
 
@@ -134,17 +136,19 @@ Goal: the site is genuinely useful, not a demo shell. Facts must be correct and 
 
 ## Phase 7 · CMS and deploy readiness
 
-- [ ] **T7.1** `public/admin/index.html` mounting Sveltia, version pinned
-- [ ] **T7.2** `config.yml` mirroring the content model exactly (collections, fields, hints, media)
-- [ ] **T7.3** Auth verified from a deployed URL (PAT for solo; worker if team)
-- [ ] **T7.4** Local backend verified; production config does not enable it
-- [ ] **T7.5** CMS walkthrough: create → validate → publish → build → live
-- [ ] **T7.6** `docs/editor-guide-fa.md` in Persian
-- [ ] **T7.7** GitHub Actions: typecheck, lint, test, build, upload artifact
-- [ ] **T7.8** Host-agnostic deploy notes (root vs subpath, `NEXT_PUBLIC_*`)
-- [ ] **T7.9** Pre-launch gate in `docs/07-quality-seo-a11y.md` §10
+- [x] **T7.1** `public/admin/index.html` mounting Sveltia, version pinned (`@sveltia/cms@5.6.2`)
+- [x] **T7.2** `config.yml` mirroring the content model exactly (collections, fields, hints, media) — validated against `src/lib/schemas.ts` and the Sveltia 5.6.2 JSON schema
+- [ ] **T7.3** Auth verified from a deployed URL (PAT for solo; worker if team) — **unverified: no deploy target yet**
+- [x] **T7.4** Local backend verified; production config does not enable it — *deviation: Sveltia 5 has no local backend. Local editing uses the File System Access API ("Work with Local Repository"); the production config has no local flag because no such flag exists. The create/edit/delete round-trip is still a human check.*
+- [ ] **T7.5** CMS walkthrough: create → validate → publish → build → live — **unverified: needs a human in Chromium**
+- [ ] **T7.6** `docs/editor-guide-fa.md` in Persian *(M3-17)*
+- [x] **T7.7** GitHub Actions: typecheck, lint, test, build, upload artifact
+- [x] **T7.8** Host-agnostic deploy notes (root vs subpath, `NEXT_PUBLIC_*`) — in `README.md`; no host chosen
+- [ ] **T7.9** Pre-launch gate in `docs/07-quality-seo-a11y.md` §10 — run against the exported build; the live-URL and Lighthouse items need a host (M3)
 
 **Exit:** an editor publishes a new article through the CMS and it appears after CI deploys, with no developer involvement.
+
+> **M1 state:** CI is in place and builds/uploads the export, but there is no deploy job and no live URL. The exit line above is therefore **not** met yet; it is the first thing M2 needs.
 
 ---
 

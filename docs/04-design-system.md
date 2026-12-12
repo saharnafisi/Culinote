@@ -25,10 +25,10 @@ Semantic tokens only. Components must never reference a raw hex value.
 | `--text` | `#241C16` | Body text (warm near-black) |
 | `--text-muted` | `#6B5D52` | Secondary text, metadata |
 | `--border` | `#E5D9CA` | Dividers, card outlines |
-| `--accent` | `#B4502A` | Links, primary actions (terracotta) |
+| `--accent` | `#AB4A25` | Links, primary actions (terracotta) |
 | `--accent-hover` | `#8E3E20` | Hover/pressed |
 | `--accent-soft` | `#F6E3D8` | Accent backgrounds, active nav |
-| `--gold` | `#A9721A` | Emphasis, "science" callout, difficulty badges |
+| `--gold` | `#8A5C12` | Emphasis, "science" callout, difficulty badges |
 | `--success` | `#3F6B4A` | Correct practice |
 | `--danger` | `#9B3226` | Warning callout |
 
@@ -50,6 +50,8 @@ Semantic tokens only. Components must never reference a raw hex value.
 | `--danger` | `#E58A78` |
 
 Every text/background pair must clear 4.5:1; large display type may use 3:1. Verify before adding a token.
+
+Run `npx tsx scripts/check-contrast.ts` after touching a colour token. It reads the tokens out of `src/styles/globals.css` and checks every pair the templates actually render, in both themes, so it cannot drift from what ships. Two light-theme tokens were darkened in M1 to meet the rule: `--accent` `#B4502A` → `#AB4A25` (was 4.10:1 on `--accent-soft` and 4.38:1 on `--surface-muted`) and `--gold` `#A9721A` → `#8A5C12` (was 3.85:1 on `--bg`). The level badge uses `--accent-hover` for its text on `--accent-soft`.
 
 ## 3. Typography
 
