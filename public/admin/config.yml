@@ -1,0 +1,694 @@
+# Culinote — Sveltia CMS configuration
+#
+# Pinned against Sveltia CMS 5.6.2 (see public/admin/index.html), and checked
+# against https://unpkg.com/@sveltia/cms@5.6.2/schema/sveltia-cms.json.
+#
+# `src/lib/schemas.ts` is the validation source of truth. Every field name,
+# pattern and required flag here mirrors it: when a rule changes there, change
+# it here too, or the CMS will happily save documents the build rejects.
+#
+# The CMS edits `content/` only. Uploads accept jpg, png, webp and avif; the
+# CMS does not convert formats, so upload the largest reasonable original.
+
+backend:
+  name: github
+  # Replace OWNER with the GitHub user or organisation that owns this repo.
+  # Nothing else in the repo hard-codes it; CI reads the same value from a
+  # repository variable.
+  repo: OWNER/culinote
+  branch: main
+  # A solo editor signs in with a fine-grained personal access token that has
+  # `contents: write` on this repository only. No OAuth proxy is deployed, so
+  # the token is the only allowed method. See docs/06-cms-sveltia.md §3.
+  auth_methods:
+    - token
+
+publish_mode: simple
+
+app_title: کولینوت
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+# The CMS preview renders Markdown, not MDX, so it is switched off instead of
+# showing components as raw text. Preview the real site with `npm run dev`, or
+# against the exported `out/` with `npm run preview`.
+show_preview_links: false
+editor:
+  preview: false
+
+collections:
+  # ---------------------------------------------------------------------------
+  # The six article pillars. Their fields are identical except for the hidden
+  # `section` value, so the shared fields are anchored once here and aliased
+  # below. `section` is written out per collection: its default must match the
+  # folder the entry lives in, and a wrong value fails the build.
+  # ---------------------------------------------------------------------------
+  - name: fundamentals
+    label: مبانی آشپزی
+    label_singular: مقاله
+    folder: content/fundamentals
+    format: frontmatter
+    extension: mdx
+    create: true
+    delete: true
+    identifier_field: title
+    summary: '{{title}}'
+    slug: &articleSlug
+      template: '{{fields.slug}}'
+      editable: false
+      pattern:
+        - '^[a-z0-9]+(-[a-z0-9]+)*$'
+        - 'نامک فقط لاتین کوچک، رقم و خط تیره'
+    fields:
+      - &articleTitle
+        label: عنوان
+        name: title
+        widget: string
+        minlength: 20
+        maxlength: 70
+        pattern:
+          - '[^.۔]$'
+          - 'عنوان نباید با نقطه تمام شود'
+        hint: '۲۰ تا ۷۰ نویسه، بدون نقطهٔ پایانی.'
+      - &articleSlugField
+        label: نامک
+        name: slug
+        widget: string
+        minlength: 3
+        maxlength: 80
+        pattern:
+          - '^[a-z0-9]+(-[a-z0-9]+)*$'
+          - 'نامک فقط لاتین کوچک، رقم و خط تیره'
+        hint: 'فقط لاتین کوچک، رقم و خط تیره. نشانی صفحه و نام فایل از همین ساخته می‌شود؛ بعد از انتشار تغییرش ندهید.'
+      - label: بخش
+        name: section
+        widget: hidden
+        default: fundamentals
+      - &summaryField
+        label: خلاصه
+        name: summary
+        widget: text
+        minlength: 60
+        maxlength: 160
+        pattern:
+          - '^[^[\]*_`#<>\n]+$'
+          - 'خلاصه باید متن ساده باشد، بدون نشانه‌های مارک‌داون و بدون خط جدید'
+        hint: '۶۰ تا ۱۶۰ نویسه. در فهرست‌ها و توضیح متا استفاده می‌شود.'
+      - &levelField
+        label: سطح
+        name: level
+        widget: select
+        options:
+          - { label: مقدماتی, value: beginner }
+          - { label: متوسط, value: intermediate }
+          - { label: پیشرفته, value: advanced }
+        hint: 'مخاطب مورد نظر؛ در برچسب مقاله نمایش داده می‌شود.'
+      - &tagsField
+        label: تگ‌ها
+        name: tags
+        widget: list
+        label_singular: تگ
+        min: 1
+        required: true
+        pattern:
+          - '[\u0600-\u06ff]'
+          - 'تگ باید فارسی باشد'
+        hint: 'دست‌کم یک تگ. تگ باید در content/taxonomy.yml آمده باشد (نام کانونیکال، نه مترادف).'
+      - &relatedField
+        label: مرتبط
+        name: related
+        widget: list
+        label_singular: شناسه
+        required: false
+        pattern:
+          - '^(fundamentals|techniques|methods|ingredients|science|tips|recipes|glossary|pages)/[a-z0-9]+(-[a-z0-9]+)*$'
+          - 'شناسه باید بخش/نامک لاتین باشد، مثل science/maillard-reaction'
+        hint: 'شناسهٔ مقاله‌های دیگر به شکل بخش/نامک.'
+      - &referencesField
+        label: منابع
+        name: references
+        widget: list
+        label_singular: منبع
+        required: false
+        hint: 'برای بخش‌های علم، روش‌ها، تکنیک‌ها و مواد اولیه دست‌کم یک منبع لازم است. اگر منبعی قابل بررسی نیست، نیاورید.'
+        fields:
+          - label: عنوان
+            name: title
+            widget: string
+            required: true
+          - label: نویسنده
+            name: author
+            widget: string
+            required: false
+          - label: سال
+            name: year
+            widget: number
+            value_type: int
+            min: 1000
+            max: 9999
+            required: false
+          - label: نشانی
+            name: url
+            widget: string
+            required: false
+            pattern:
+              - '^$|^https?://\S+$'
+              - 'نشانی باید با http:// یا https:// شروع شود و فاصله نداشته باشد'
+            hint: 'نشانی کامل با https:// — اگر قابل بررسی نیست، خالی بگذارید.'
+      - &coverField
+        label: تصویر شاخص
+        name: cover
+        widget: image
+        required: false
+        choose_url: false
+        hint: 'اختیاری. مسیر تصویر زیر /images/؛ اگر پر شود، توصیف تصویر الزامی است.'
+      - &coverAltField
+        label: توصیف تصویر شاخص
+        name: coverAlt
+        widget: string
+        required: false
+        maxlength: 160
+        hint: 'الزامی اگر تصویر شاخص گذاشته‌اید. حداکثر ۱۶۰ نویسه؛ برای صفحه‌خوان.'
+      - &publishedAtField
+        label: تاریخ انتشار
+        name: publishedAt
+        widget: datetime
+        type: date
+        format: 'YYYY-MM-DD'
+        picker_utc: true
+        required: true
+        hint: 'تاریخ میلادی ذخیره می‌شود؛ سایت آن را شمسی نشان می‌دهد. تاریخ آینده پذیرفته نمی‌شود.'
+      - &updatedAtField
+        label: تاریخ بازنگری
+        name: updatedAt
+        widget: datetime
+        type: date
+        format: 'YYYY-MM-DD'
+        picker_utc: true
+        required: false
+        hint: 'اختیاری؛ فقط وقتی محتوا واقعاً بازنگری شده است.'
+      - &draftField
+        label: پیش‌نویس
+        name: draft
+        widget: boolean
+        default: true
+        required: false
+        hint: 'روشن یعنی در خروجی ساخته نمی‌شود. برای انتشار خاموشش کنید.'
+      - &featuredField
+        label: ویژه
+        name: featured
+        widget: boolean
+        default: false
+        required: false
+        hint: 'در صفحهٔ اصلی برجسته می‌شود.'
+      - &orderField
+        label: ترتیب
+        name: order
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: 'ترتیب نمایش در بخش؛ عدد کوچک‌تر بالاتر می‌آید.'
+      - &seoField
+        label: سئو
+        name: seo
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'اختیاری. اگر خالی بماند، عنوان و خلاصهٔ مقاله استفاده می‌شود.'
+        fields:
+          - label: عنوان متا
+            name: title
+            widget: string
+            required: false
+            minlength: 30
+            maxlength: 60
+            hint: '۳۰ تا ۶۰ نویسه؛ اگر خالی بماند از عنوان مقاله ساخته می‌شود.'
+          - label: توضیح متا
+            name: description
+            widget: text
+            required: false
+            minlength: 80
+            maxlength: 160
+            hint: '۸۰ تا ۱۶۰ نویسه؛ اگر خالی بماند از خلاصه ساخته می‌شود.'
+      - &bodyField
+        label: متن
+        name: body
+        widget: markdown
+        modes:
+          - raw
+        required: false
+        hint: 'MDX خام. کامپوننت‌ها را دستی بنویسید، مثل <Callout type="tip">…</Callout>. پیش‌نمایش عمداً خاموش است.'
+
+  - name: techniques
+    label: تکنیک‌ها
+    label_singular: تکنیک
+    folder: content/techniques
+    format: frontmatter
+    extension: mdx
+    create: true
+    delete: true
+    identifier_field: title
+    summary: '{{title}}'
+    slug: *articleSlug
+    fields:
+      - *articleTitle
+      - *articleSlugField
+      - { label: بخش, name: section, widget: hidden, default: techniques }
+      - *summaryField
+      - *levelField
+      - *tagsField
+      - *relatedField
+      - *referencesField
+      - *coverField
+      - *coverAltField
+      - *publishedAtField
+      - *updatedAtField
+      - *draftField
+      - *featuredField
+      - *orderField
+      - *seoField
+      - *bodyField
+
+  - name: methods
+    label: روش‌های پخت
+    label_singular: روش
+    folder: content/methods
+    format: frontmatter
+    extension: mdx
+    create: true
+    delete: true
+    identifier_field: title
+    summary: '{{title}}'
+    slug: *articleSlug
+    fields:
+      - *articleTitle
+      - *articleSlugField
+      - { label: بخش, name: section, widget: hidden, default: methods }
+      - *summaryField
+      - *levelField
+      - *tagsField
+      - *relatedField
+      - *referencesField
+      - *coverField
+      - *coverAltField
+      - *publishedAtField
+      - *updatedAtField
+      - *draftField
+      - *featuredField
+      - *orderField
+      - *seoField
+      - *bodyField
+
+  - name: ingredients
+    label: مواد اولیه
+    label_singular: مادهٔ اولیه
+    folder: content/ingredients
+    format: frontmatter
+    extension: mdx
+    create: true
+    delete: true
+    identifier_field: title
+    summary: '{{title}}'
+    slug: *articleSlug
+    fields:
+      - *articleTitle
+      - *articleSlugField
+      - { label: بخش, name: section, widget: hidden, default: ingredients }
+      - *summaryField
+      - *levelField
+      - *tagsField
+      - *relatedField
+      - *referencesField
+      - *coverField
+      - *coverAltField
+      - *publishedAtField
+      - *updatedAtField
+      - *draftField
+      - *featuredField
+      - *orderField
+      - *seoField
+      - *bodyField
+
+  - name: science
+    label: علم آشپزی
+    label_singular: مقاله
+    folder: content/science
+    format: frontmatter
+    extension: mdx
+    create: true
+    delete: true
+    identifier_field: title
+    summary: '{{title}}'
+    slug: *articleSlug
+    fields:
+      - *articleTitle
+      - *articleSlugField
+      - { label: بخش, name: section, widget: hidden, default: science }
+      - *summaryField
+      - *levelField
+      - *tagsField
+      - *relatedField
+      - *referencesField
+      - *coverField
+      - *coverAltField
+      - *publishedAtField
+      - *updatedAtField
+      - *draftField
+      - *featuredField
+      - *orderField
+      - *seoField
+      - *bodyField
+
+  - name: tips
+    label: نکته‌ها
+    label_singular: نکته
+    folder: content/tips
+    format: frontmatter
+    extension: mdx
+    create: true
+    delete: true
+    identifier_field: title
+    summary: '{{title}}'
+    slug: *articleSlug
+    fields:
+      - *articleTitle
+      - *articleSlugField
+      - { label: بخش, name: section, widget: hidden, default: tips }
+      - *summaryField
+      - *levelField
+      - *tagsField
+      - *relatedField
+      - *referencesField
+      - *coverField
+      - *coverAltField
+      - *publishedAtField
+      - *updatedAtField
+      - *draftField
+      - *featuredField
+      - *orderField
+      - *seoField
+      - *bodyField
+
+  # ---------------------------------------------------------------------------
+  # Recipes: the article fields plus recipe-specific ones. No `level`,
+  # `featured` or `order` — src/lib/schemas.ts does not allow them here.
+  # ---------------------------------------------------------------------------
+  - name: recipes
+    label: دستورهای پخت
+    label_singular: دستور پخت
+    folder: content/recipes
+    format: frontmatter
+    extension: mdx
+    create: true
+    delete: true
+    identifier_field: title
+    summary: '{{title}}'
+    slug: *articleSlug
+    fields:
+      - label: عنوان
+        name: title
+        widget: string
+        minlength: 5
+        maxlength: 70
+        pattern:
+          - '[^.۔]$'
+          - 'عنوان نباید با نقطه تمام شود'
+        hint: '۵ تا ۷۰ نویسه، بدون نقطهٔ پایانی.'
+      - *articleSlugField
+      - { label: بخش, name: section, widget: hidden, default: recipes }
+      - *summaryField
+      - label: دسته
+        name: category
+        widget: select
+        options:
+          - { label: سس, value: sauce }
+          - { label: برنج, value: rice }
+          - { label: پروتئین, value: protein }
+          - { label: پخت و شیرینی, value: baking }
+          - { label: سالاد, value: salad }
+          - { label: دسر, value: dessert }
+        hint: 'دستهٔ دستور پخت؛ در فهرست بخش استفاده می‌شود.'
+      - label: آشپزی
+        name: cuisine
+        widget: string
+        required: false
+        hint: 'مثلاً ایرانی یا فرانسوی. اختیاری.'
+      - label: دشواری
+        name: difficulty
+        widget: select
+        default: beginner
+        options:
+          - { label: مقدماتی, value: beginner }
+          - { label: متوسط, value: intermediate }
+          - { label: پیشرفته, value: advanced }
+      - label: تعداد نفرات
+        name: serves
+        widget: string
+        required: true
+        hint: 'مثلاً ۴ نفر.'
+      - label: زمان آماده‌سازی (دقیقه)
+        name: prepMinutes
+        widget: number
+        value_type: int
+        min: 1
+        required: true
+      - label: زمان پخت (دقیقه)
+        name: cookMinutes
+        widget: number
+        value_type: int
+        min: 0
+        required: true
+        hint: 'اگر پخت ندارد، صفر بگذارید.'
+      - label: زمان کل (دقیقه)
+        name: totalMinutes
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+        hint: 'اختیاری؛ اگر خالی بماند از جمع دو زمان بالا ساخته می‌شود.'
+      - *tagsField
+      - label: ابزار
+        name: equipment
+        widget: list
+        label_singular: ابزار
+        required: false
+        hint: 'هر ابزار در یک قلم.'
+      - label: مواد لازم
+        name: ingredients
+        widget: list
+        label_singular: گروه مواد
+        min: 1
+        required: true
+        hint: 'دست‌کم یک گروه. برای یک گروه بدون نام، فیلد «گروه» را خالی بگذارید.'
+        fields:
+          - label: گروه
+            name: group
+            widget: string
+            required: false
+            hint: 'مثلاً «مواد سس». اختیاری.'
+          - label: اقلام
+            name: items
+            widget: list
+            label_singular: قلم
+            min: 1
+            required: true
+            fields:
+              - label: مقدار
+                name: quantity
+                widget: number
+                value_type: float
+                required: false
+                hint: 'عدد؛ اگر اندازه ندارد خالی بگذارید.'
+              - label: واحد
+                name: unit
+                widget: string
+                required: false
+                hint: 'مثلاً گرم یا قاشق غذاخوری.'
+              - label: نام
+                name: name
+                widget: string
+                required: true
+              - label: یادداشت
+                name: note
+                widget: string
+                required: false
+                hint: 'مثلاً «به مقدار دلخواه» یا «گرم باشد».'
+      - label: مراحل
+        name: steps
+        widget: list
+        label_singular: مرحله
+        min: 1
+        required: true
+        fields:
+          - label: عنوان
+            name: title
+            widget: string
+            required: false
+            hint: 'اختیاری؛ برای مرحله‌های طولانی.'
+          - label: متن
+            name: text
+            widget: text
+            required: true
+          - label: زمان (دقیقه)
+            name: minutes
+            widget: number
+            value_type: int
+            min: 1
+            required: false
+            hint: 'اختیاری؛ فقط اگر مرحله زمان مشخصی دارد.'
+      - label: نکته‌ها
+        name: tips
+        widget: list
+        label_singular: نکته
+        required: false
+      - label: تکنیک‌های مرتبط
+        name: techniques
+        widget: list
+        label_singular: تکنیک
+        required: false
+        pattern:
+          - '^techniques/[a-z0-9]+(-[a-z0-9]+)*$'
+          - 'فقط شناسهٔ تکنیک، مثل techniques/roux'
+        hint: 'فقط شناسهٔ تکنیک (techniques/…).'
+      - *relatedField
+      - *referencesField
+      - *coverField
+      - *coverAltField
+      - *publishedAtField
+      - *updatedAtField
+      - *draftField
+      - *seoField
+      - *bodyField
+
+  # ---------------------------------------------------------------------------
+  # Glossary: no title, no draft. `term` is the identifier; `body` is the file
+  # body (Sveltia treats the markdown field named `body` specially).
+  # ---------------------------------------------------------------------------
+  - name: glossary
+    label: واژه‌نامه
+    label_singular: واژه
+    folder: content/glossary
+    format: frontmatter
+    extension: mdx
+    create: true
+    delete: true
+    identifier_field: term
+    summary: '{{term}}'
+    slug: *articleSlug
+    fields:
+      - label: واژه
+        name: term
+        widget: string
+        minlength: 2
+        maxlength: 70
+        required: true
+        hint: 'همان شکلی که در متن مقاله‌ها آمده است.'
+      - *articleSlugField
+      - label: نام‌های دیگر
+        name: aliases
+        widget: list
+        label_singular: نام
+        required: false
+        hint: 'شکل‌های جایگزینی که خواننده ممکن است جست‌وجو کند.'
+      - label: تعریف
+        name: definition
+        widget: text
+        minlength: 80
+        maxlength: 220
+        required: true
+        hint: '۸۰ تا ۲۲۰ نویسه؛ یک جملهٔ کامل که به‌تنهایی معنا بدهد.'
+      - label: حرف الفبا
+        name: letter
+        widget: string
+        maxlength: 4
+        required: false
+        hint: 'حرفی که واژه زیر آن فهرست می‌شود، مثل «م».'
+      - label: واژه‌های مرتبط
+        name: seeAlso
+        widget: list
+        label_singular: شناسه
+        required: false
+        pattern:
+          - '^glossary/[a-z0-9]+(-[a-z0-9]+)*$'
+          - 'شناسهٔ واژهٔ دیگر، مثل glossary/roux'
+        hint: 'فقط شناسهٔ واژه‌نامه (glossary/…).'
+      - *relatedField
+      - *bodyField
+
+  # ---------------------------------------------------------------------------
+  # Static pages: fixed set, no creation. Not essays — short, stable copy.
+  # ---------------------------------------------------------------------------
+  - name: pages
+    label: صفحه‌های ثابت
+    label_singular: صفحه
+    folder: content/pages
+    format: frontmatter
+    extension: mdx
+    create: false
+    delete: false
+    identifier_field: title
+    summary: '{{title}}'
+    slug: *articleSlug
+    fields:
+      - label: عنوان
+        name: title
+        widget: string
+        minlength: 3
+        maxlength: 70
+        pattern:
+          - '[^.۔]$'
+          - 'عنوان نباید با نقطه تمام شود'
+        hint: '۳ تا ۷۰ نویسه، بدون نقطهٔ پایانی.'
+      - *articleSlugField
+      - *summaryField
+      - label: در جست‌وجو بیاید
+        name: searchable
+        widget: boolean
+        default: false
+        required: false
+        hint: 'اگر روشن باشد، صفحه در جست‌وجوی سایت فهرست می‌شود.'
+      - *seoField
+      - *bodyField
+
+  # ---------------------------------------------------------------------------
+  # Taxonomy: one YAML file, not front matter. Tag names are Persian; ids are
+  # optional Latin slugs. Saving through the CMS rewrites the file and drops
+  # its header comments (the contract lives in docs/03-content-model.md).
+  # ---------------------------------------------------------------------------
+  - name: taxonomy
+    label: تاکسونومی
+    files:
+      - name: tags
+        label: تگ‌های کانونیکال
+        file: content/taxonomy.yml
+        format: yaml
+        fields:
+          - label: تگ‌ها
+            name: tags
+            widget: list
+            label_singular: تگ
+            min: 1
+            required: true
+            hint: 'ترتیب این فهرست ترتیب نمایش در فیلترها است. حذف یک تگ مقاله‌های موجود را می‌شکند.'
+            fields:
+              - label: نام
+                name: name
+                widget: string
+                required: true
+                hint: 'همان شکلی که در فیلد تگ‌های مقاله نوشته می‌شود.'
+              - label: شناسه
+                name: id
+                widget: string
+                required: false
+                pattern:
+                  - '^[a-z0-9]+(-[a-z0-9]+)*$'
+                  - 'شناسه فقط لاتین کوچک، رقم و خط تیره'
+                hint: 'اختیاری؛ برای نشانی /tags در فاز بعد.'
+              - label: مترادف‌ها
+                name: synonyms
+                widget: list
+                label_singular: مترادف
+                required: false
+                hint: 'شکل‌های جایگزینی که در مقاله‌ها هم پذیرفته می‌شوند.'
