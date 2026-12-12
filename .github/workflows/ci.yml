@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Both are optional. Unset values fall back to `http://localhost:3000` and
+  # root hosting, which is correct for a build artifact that is not deployed.
+  # Set them as repository variables before deploying; see README.md.
+  NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+  NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
+  NEXT_TELEMETRY_DISABLED: '1'
+  CI: 'true'
+
+jobs:
+  build:
+    name: Typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Assert exported entry points exist
+        run: |
+          set -eu
+          for file in out/index.html out/404.html out/sitemap.xml out/feed.xml out/search-index.json; do
+            if [ ! -f "$file" ]; then
+              echo "::error file=$file::Expected static export is missing: $file"
+              exit 1
+            fi
+            echo "found $file"
+          done
+
+      - name: Upload static export
+        uses: actions/upload-artifact@v4
+        with:
+          name: culinote-out
+          path: out
+          if-no-files-found: error
+          retention-days: 7
