@@ -17,7 +17,10 @@ export function Steps({ children }: StepsProps) {
 export function Step({ title, children }: StepProps) {
   return (
     <li className="step">
-      {title ? <p className="step-title">{title}</p> : null}
+      {/* Paragraphs, not <p>: MDX steps may pass a Markdown paragraph as
+          `children`, and <p> inside <p> makes the browser split the title off
+          into an unstyled block. */}
+      {title ? <div className="step-title">{title}</div> : null}
       <div className="step-body">{children}</div>
     </li>
   );

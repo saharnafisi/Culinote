@@ -38,6 +38,20 @@ describe('MDX components', () => {
     expect(html).toContain('اول');
   });
 
+  it('never nests a paragraph inside a step paragraph', () => {
+    // Recipes pass a Markdown paragraph as step children. A <p> title would
+    // make the browser close the title element early and drop its styling.
+    const html = renderToStaticMarkup(
+      <Steps>
+        <Step title="ساختن رُو">
+          <p>کره را ذوب کنید.</p>
+        </Step>
+      </Steps>,
+    );
+    expect(html).not.toMatch(/<p[^>]*>[^<]*<p/);
+    expect(html).toContain('<div class="step-title">ساختن رُو</div>');
+  });
+
   it('labels both do and do-not columns', () => {
     const html = renderToStaticMarkup(
       <DoDont do={<p>درست</p>} dont={<p>غلط</p>} />,

@@ -11,10 +11,11 @@
   --text: #241c16;
   --text-muted: #6b5d52;
   --border: #e5d9ca;
-  --accent: #b4502a;
+  --accent: #ab4a25;
   --accent-hover: #8e3e20;
   --accent-soft: #f6e3d8;
-  --gold: #a9721a;
+  /* Darkened from #a9721a: 3.85:1 on --bg failed the 4.5:1 text rule. */
+  --gold: #8a5c12;
   --success: #3f6b4a;
   --danger: #9b3226;
 }
@@ -518,7 +519,7 @@
     border-radius: 9999px;
     background-color: var(--accent-soft);
     padding: 0.15rem 0.65rem;
-    color: var(--accent);
+    color: var(--accent-hover);
     font-size: var(--text-caption);
     font-weight: 500;
   }
