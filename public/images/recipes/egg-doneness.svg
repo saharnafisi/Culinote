@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="fig-title">
+  <title id="fig-title">بافت زردهٔ تخم‌مرغ آب‌پز در زمان‌های پنج تا دوازده دقیقه</title>
+  <rect width="1200" height="675" fill="#fbf7f1"/>
+  <text x="600" y="62" text-anchor="middle" font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" font-size="34" font-weight="700" fill="#241c16">زمان پخت و بافت زرده</text>
+  <text x="600" y="98" text-anchor="middle" font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" font-size="20" fill="#6b5d52">از آب در حال جوش، برای تخم‌مرغ متوسط</text>
+
+  <g font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" text-anchor="middle">
+    <text x="150" y="228" font-size="22" font-weight="700" fill="#241c16">مایع</text>
+    <ellipse cx="150" cy="320" rx="78" ry="58" fill="#ffffff" stroke="#e5d9ca" stroke-width="3"/>
+    <ellipse cx="150" cy="320" rx="36" ry="22" fill="#e0a94a"/>
+    <ellipse cx="150" cy="325" rx="10" ry="8" fill="#e0a94a"/>
+    <text x="150" y="438" font-size="22" font-weight="700" fill="#b4502a">۵ دقیقه</text>
+
+    <text x="375" y="228" font-size="22" font-weight="700" fill="#241c16">روان</text>
+    <ellipse cx="375" cy="320" rx="78" ry="58" fill="#ffffff" stroke="#e5d9ca" stroke-width="3"/>
+    <circle cx="375" cy="320" r="31" fill="#e8b455"/>
+    <ellipse cx="366" cy="311" rx="9" ry="6" fill="#f0cf74" opacity="0.8"/>
+    <text x="375" y="438" font-size="22" font-weight="700" fill="#b4502a">۶ دقیقه</text>
+
+    <text x="600" y="228" font-size="22" font-weight="700" fill="#241c16">نرم</text>
+    <ellipse cx="600" cy="320" rx="78" ry="58" fill="#ffffff" stroke="#e5d9ca" stroke-width="3"/>
+    <circle cx="600" cy="320" r="31" fill="#e8c05a"/>
+    <circle cx="600" cy="320" r="19" fill="#f0cf74"/>
+    <text x="600" y="438" font-size="22" font-weight="700" fill="#b4502a">۸ دقیقه</text>
+
+    <text x="825" y="228" font-size="22" font-weight="700" fill="#241c16">سفت</text>
+    <ellipse cx="825" cy="320" rx="78" ry="58" fill="#ffffff" stroke="#e5d9ca" stroke-width="3"/>
+    <circle cx="825" cy="320" r="31" fill="#edd28a"/>
+    <circle cx="825" cy="320" r="31" fill="none" stroke="#d9a441" stroke-width="2"/>
+    <text x="825" y="438" font-size="22" font-weight="700" fill="#b4502a">۱۰ دقیقه</text>
+
+    <text x="1050" y="228" font-size="22" font-weight="700" fill="#241c16">کاملاً سفت</text>
+    <ellipse cx="1050" cy="320" rx="78" ry="58" fill="#ffffff" stroke="#e5d9ca" stroke-width="3"/>
+    <circle cx="1050" cy="320" r="31" fill="#f2dfa4"/>
+    <circle cx="1050" cy="320" r="31" fill="none" stroke="#d9a441" stroke-width="3"/>
+    <circle cx="1050" cy="320" r="10" fill="#f7e8bd"/>
+    <text x="1050" y="438" font-size="22" font-weight="700" fill="#b4502a">۱۲ دقیقه</text>
+  </g>
+
+  <text x="600" y="530" text-anchor="middle" font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" font-size="20" fill="#6b5d52">زمان از لحظهٔ قرار گرفتن تخم‌مرغ در آب در حال جوش اندازه گرفته می‌شود.</text>
+  <text x="600" y="566" text-anchor="middle" font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" font-size="19" fill="#6b5d52">اندازهٔ تخم‌مرغ و دمای شروع، نتیجه را کمی جابه‌جا می‌کند.</text>
+</svg>

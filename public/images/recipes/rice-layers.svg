@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="fig-title">
+  <title id="fig-title">برش قابلمهٔ برنج در مرحلهٔ دم کشیدن</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b5d52"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#fbf7f1"/>
+  <text x="600" y="62" text-anchor="middle" font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" font-size="34" font-weight="700" fill="#241c16">لایه‌های قابلمه در دم کشیدن</text>
+  <text x="600" y="96" text-anchor="middle" font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" font-size="20" fill="#6b5d52">بخار می‌چرخد و برنج با حرارت غیرمستقیم می‌پزد</text>
+
+  <path d="M 380 210 L 380 500 Q 380 540 420 540 L 780 540 Q 820 540 820 500 L 820 210" fill="#ffffff" stroke="#241c16" stroke-width="4"/>
+  <path d="M 400 470 Q 600 340 800 470 L 800 505 L 400 505 Z" fill="#f4ede3" stroke="#e5d9ca" stroke-width="2"/>
+  <g fill="#a9721a" opacity="0.55">
+    <circle cx="470" cy="452" r="2.5"/><circle cx="500" cy="430" r="2.5"/><circle cx="530" cy="414" r="2.5"/><circle cx="562" cy="402" r="2.5"/><circle cx="596" cy="396" r="2.5"/><circle cx="630" cy="402" r="2.5"/><circle cx="662" cy="414" r="2.5"/><circle cx="694" cy="430" r="2.5"/><circle cx="726" cy="452" r="2.5"/>
+    <circle cx="485" cy="478" r="2.5"/><circle cx="525" cy="466" r="2.5"/><circle cx="565" cy="454" r="2.5"/><circle cx="605" cy="450" r="2.5"/><circle cx="645" cy="454" r="2.5"/><circle cx="685" cy="466" r="2.5"/><circle cx="725" cy="478" r="2.5"/>
+  </g>
+  <rect x="400" y="505" width="400" height="20" fill="#a9721a" opacity="0.35"/>
+  <line x1="400" y1="505" x2="800" y2="505" stroke="#a9721a" stroke-width="2"/>
+
+  <ellipse cx="600" cy="210" rx="232" ry="24" fill="#f4ede3" stroke="#241c16" stroke-width="4"/>
+  <circle cx="600" cy="178" r="13" fill="#b4502a"/>
+  <path d="M 372 226 Q 450 250 530 230 T 690 232 T 828 226" fill="none" stroke="#a9721a" stroke-width="6" stroke-linecap="round"/>
+
+  <path d="M 520 432 C 490 386 506 336 548 312" fill="none" stroke="#6b5d52" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M 680 432 C 710 386 694 336 652 312" fill="none" stroke="#6b5d52" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <path d="M 520 570 Q 534 528 548 570 Q 534 561 520 570 Z" fill="#b4502a"/>
+  <path d="M 574 570 Q 590 520 606 570 Q 590 559 574 570 Z" fill="#b4502a"/>
+  <path d="M 632 570 Q 646 528 660 570 Q 646 561 632 570 Z" fill="#b4502a"/>
+
+  <line x1="925" y1="184" x2="828" y2="205" stroke="#6b5d52" stroke-width="2"/>
+  <text x="960" y="190" text-anchor="middle" font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" font-size="22" fill="#241c16">درِ قابلمه</text>
+  <line x1="930" y1="248" x2="820" y2="228" stroke="#6b5d52" stroke-width="2"/>
+  <text x="975" y="254" text-anchor="middle" font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" font-size="22" fill="#241c16">پارچهٔ تمیز</text>
+  <line x1="920" y1="352" x2="790" y2="386" stroke="#6b5d52" stroke-width="2"/>
+  <text x="960" y="358" text-anchor="middle" font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" font-size="22" fill="#241c16">برنج</text>
+  <line x1="930" y1="502" x2="812" y2="512" stroke="#6b5d52" stroke-width="2"/>
+  <text x="980" y="508" text-anchor="middle" font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" font-size="22" fill="#241c16">لایهٔ ته‌دیگ</text>
+  <line x1="294" y1="580" x2="476" y2="582" stroke="#6b5d52" stroke-width="2"/>
+  <text x="240" y="586" text-anchor="middle" font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" font-size="22" fill="#241c16">شعلهٔ کم</text>
+
+  <text x="600" y="645" text-anchor="middle" font-family="Vazirmatn, Tahoma, Segoe UI, sans-serif" font-size="20" fill="#6b5d52">بخار باید در فضای بالای برنج بچرخد و از درز بیرون نزند.</text>
+</svg>
